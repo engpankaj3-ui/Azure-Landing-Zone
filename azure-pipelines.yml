@@ -1,0 +1,95 @@
+trigger:
+  branches:
+    include:
+      - main
+      - feature/*
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+
+# ==========================================================
+# FEATURE BRANCH - TERRAFORM PLAN
+# ==========================================================
+
+- stage: TerraformPlan
+  displayName: "Terraform Plan"
+
+  condition: startsWith(variables['Build.SourceBranch'], 'refs/heads/feature/')
+
+  jobs:
+  - job: Plan
+    displayName: "Terraform Plan"
+
+    steps:
+    - checkout: self
+
+    - task: TerraformInstaller@1
+      displayName: "Install Terraform"
+      inputs:
+        terraformVersion: 'latest'
+
+    - script: |
+        terraform init
+        terraform validate
+        terraform plan
+      displayName: "Terraform Init Validate Plan"
+
+
+# ==========================================================
+# FEATURE BRANCH - SECURITY SCAN
+# ==========================================================
+
+- stage: SecurityScan
+  displayName: "Security Scan"
+
+  dependsOn: TerraformPlan
+
+  condition: startsWith(variables['Build.SourceBranch'], 'refs/heads/feature/')
+
+  jobs:
+  - job: Scan
+    displayName: "Terraform Security Scan"
+
+    steps:
+    - checkout: self
+
+    - script: |
+        pip install checkov
+        checkov -d .
+      displayName: "Run Checkov Security Scan"
+
+
+# ==========================================================
+# MAIN BRANCH - TERRAFORM APPLY
+# ==========================================================
+
+- stage: TerraformApply
+  displayName: "Terraform Apply"
+
+  condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
+
+  jobs:
+  - job: Apply
+    displayName: "Terraform Apply"
+
+    steps:
+    - checkout: self
+
+    - task: TerraformInstaller@1
+      displayName: "Install Terraform"
+      inputs:
+        terraformVersion: 'latest'
+
+    - script: |
+        terraform init
+        terraform validate
+        terraform plan -out=tfplan
+        terraform apply -auto-approve tfplan
+      displayName: "Terraform Plan and Apply"
