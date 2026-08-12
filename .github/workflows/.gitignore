@@ -1,0 +1,27 @@
+# Terraform working directory
+.terraform/
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+
+# Terraform plans
+*.tfplan
+
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Secret variable files
+*.tfvars
+!*.tfvars.example
+
+# VS Code
+.vscode/
+
+# IDE
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
