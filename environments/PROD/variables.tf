@@ -74,11 +74,7 @@ variable "admin_username" {
   sensitive   = true
 }
 
-variable "admin_password" {
-  description = "VM administrator password"
-  type        = string
-  sensitive   = true
-}
+
 
 variable "bastion_name" {
   description = "Azure Bastion name"
@@ -93,4 +89,10 @@ variable "appgw_name" {
 variable "key_vault_name" {
   description = "Azure Key Vault name"
   type        = string
+}
+
+variable "ssh_public_key" {
+  description = "SSH public key for Linux VM authentication"
+  type        = string
+  sensitive   = true
 }

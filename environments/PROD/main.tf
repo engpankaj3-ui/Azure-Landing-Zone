@@ -106,7 +106,7 @@ module "vm01" {
 
   vm_size        = var.vm_size
   admin_username = var.admin_username
-  admin_password = var.admin_password
+  ssh_public_key = var.ssh_public_key
 
   tags = local.common_tags
 }
@@ -125,7 +125,7 @@ module "vm02" {
 
   vm_size        = var.vm_size
   admin_username = var.admin_username
-  admin_password = var.admin_password
+  ssh_public_key = var.ssh_public_key
 
   tags = local.common_tags
 }
@@ -144,7 +144,7 @@ module "vm03" {
 
   vm_size        = var.vm_size
   admin_username = var.admin_username
-  admin_password = var.admin_password
+  ssh_public_key = var.ssh_public_key
 
   tags = local.common_tags
 }
@@ -163,7 +163,7 @@ module "vm04" {
 
   vm_size        = var.vm_size
   admin_username = var.admin_username
-  admin_password = var.admin_password
+  ssh_public_key = var.ssh_public_key
 
   tags = local.common_tags
 }

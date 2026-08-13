@@ -13,5 +13,10 @@ resource "azurerm_key_vault" "this" {
 
   public_network_access_enabled = true
 
+  network_acls {
+    default_action = "Deny"
+    bypass         = "AzureServices"
+  }
+
   tags = var.tags
 }

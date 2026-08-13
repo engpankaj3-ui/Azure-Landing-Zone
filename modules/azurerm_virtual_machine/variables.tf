@@ -30,8 +30,10 @@ variable "admin_username" {
   sensitive   = true
 }
 
-variable "admin_password" {
-  description = "Administrator password"
+
+
+variable "ssh_public_key" {
+  description = "SSH public key for VM authentication"
   type        = string
   sensitive   = true
 }
